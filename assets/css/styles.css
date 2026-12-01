@@ -334,17 +334,44 @@ h2 {
   isolation: isolate;
 }
 
+.photo-slot {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, #22344f 0%, #0f1c2e 100%);
+}
+
+.photo-slot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .hero-photo {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    linear-gradient(180deg, rgba(15, 28, 46, 0.55) 0%, rgba(15, 28, 46, 0.92) 85%),
-    var(--photo),
-    linear-gradient(135deg, #22344f 0%, #0f1c2e 100%);
-  background-size: cover;
-  background-position: center 30%;
+  overflow: hidden;
+  background: linear-gradient(135deg, #22344f 0%, #0f1c2e 100%);
   opacity: 0.9;
+}
+
+.hero-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+.hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 28, 46, 0.55) 0%, rgba(15, 28, 46, 0.92) 85%);
 }
 
 .hero-content {
@@ -463,14 +490,26 @@ h2 {
 }
 
 .service-photo {
+  position: relative;
   align-self: stretch;
   min-height: 84px;
-  background:
-    linear-gradient(135deg, rgba(15, 28, 46, 0.5), rgba(15, 28, 46, 0.85)),
-    var(--photo),
-    linear-gradient(135deg, #22344f 0%, #0f1c2e 100%);
-  background-size: cover;
-  background-position: center;
+  overflow: hidden;
+  background: linear-gradient(135deg, #22344f 0%, #0f1c2e 100%);
+}
+
+.service-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.service-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(15, 28, 46, 0.5), rgba(15, 28, 46, 0.85));
 }
 
 .service-body {
@@ -534,17 +573,28 @@ h2 {
   aspect-ratio: 4 / 3;
   border-radius: var(--radius);
   overflow: hidden;
-  background:
-    linear-gradient(135deg, rgba(15, 28, 46, 0.2), rgba(15, 28, 46, 0.7)),
-    var(--photo),
-    linear-gradient(135deg, #3a4f6b 0%, #0f1c2e 100%);
-  background-size: cover;
-  background-position: center;
+  background: linear-gradient(135deg, #3a4f6b 0%, #0f1c2e 100%);
   box-shadow: var(--shadow);
+}
+
+.about-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(15, 28, 46, 0.2), rgba(15, 28, 46, 0.7));
 }
 
 .about-sign {
   position: absolute;
+  z-index: 1;
   left: 20px;
   top: 20px;
   display: flex;
